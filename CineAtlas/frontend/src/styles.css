@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  color-scheme: dark;
+  --background: #0A0A0A;
+  --surface: #111111;
+  --card: #181818;
+  --primary: #FFD400;
+  --accent: #FFB800;
+  --text: #FFFFFF;
+  --muted: #A1A1AA;
+  --stroke: rgba(255, 255, 255, 0.08);
+  --stroke-strong: rgba(255, 255, 255, 0.14);
+  --shadow-soft: 0 18px 60px rgba(0, 0, 0, 0.34);
+  --shadow-float: 0 28px 90px rgba(0, 0, 0, 0.42);
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth bg-bg;
+  }
+
+  body {
+    @apply min-h-screen bg-bg bg-app text-text antialiased;
+    font-feature-settings: "ss01" 1, "cv02" 1;
+  }
+
+  body.modal-open {
+    @apply overflow-hidden;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  ::selection {
+    @apply bg-primary text-black;
+  }
+
+  ::-webkit-scrollbar {
+    @apply h-2 w-2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 212, 0, 0.3);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply relative min-h-screen bg-bg text-text;
+  }
+
+  .ui-container {
+    @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-8;
+  }
+
+  .page-shell {
+    @apply mx-auto w-full px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12;
+    max-width: 1440px;
+  }
+
+  .page-stack {
+    @apply space-y-8 sm:space-y-10 lg:space-y-14;
+  }
+
+  .glass-panel {
+    @apply rounded-4xl border border-white/10 bg-white/[0.05] bg-glass shadow-glass backdrop-blur-xl;
+  }
+
+  .surface-panel {
+    @apply rounded-4xl border border-white/8 bg-surface/90 shadow-soft;
+  }
+
+  .card-panel {
+    @apply rounded-4xl border border-white/8 bg-card/95 shadow-soft;
+  }
+
+  .section-kicker {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-primary/85;
+  }
+
+  .display-title {
+    @apply font-display text-4xl font-bold leading-none tracking-[-0.04em] text-text sm:text-5xl lg:text-7xl;
+  }
+
+  .page-title {
+    @apply font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-text sm:text-4xl lg:text-5xl;
+  }
+
+  .section-title {
+    @apply font-display text-2xl font-bold tracking-[-0.03em] text-text sm:text-3xl;
+  }
+
+  .body-copy {
+    @apply max-w-3xl text-sm leading-7 text-muted sm:text-base;
+  }
+
+  .page-header {
+    @apply flex flex-col gap-4;
+  }
+
+  .grid-cards {
+    @apply grid gap-5 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .grid-feature {
+    @apply grid gap-5 md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .grid-content {
+    @apply grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px];
+  }
+
+  .poster-grid {
+    @apply grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .poster-rail {
+    @apply grid auto-cols-[minmax(230px,1fr)] grid-flow-col gap-5 overflow-x-auto pb-3;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted;
+  }
+
+  .pill-active {
+    @apply border-primary/30 bg-primary/10 text-primary;
+  }
+
+  .chart-panel {
+    @apply rounded-[2rem] border border-white/8 bg-card/95 p-5 shadow-soft sm:p-6;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
